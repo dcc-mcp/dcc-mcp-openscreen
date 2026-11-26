@@ -208,4 +208,4 @@ Tools: `openscreen__sources`, `openscreen__record`, `openscreen__export`,
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARKS.md](TRADEMARKS.md)
+MIT — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARKS.md](TRADEMARKS.md)
