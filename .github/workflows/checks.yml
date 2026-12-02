@@ -10,9 +10,9 @@ jobs:
       fail-fast: false
       matrix:
         # Windows is required: most recording/cleanup tests are Windows-only.
-        # Pin Ubuntu to 24.04: ubuntu-latest (26.04) no longer provides Python 3.9.
+        # Pin Ubuntu to 24.04 for a stable, reproducible matrix runner.
         os: [ubuntu-24.04, windows-latest]
-        python: ['3.9', '3.12']
+        python: ['3.10', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
