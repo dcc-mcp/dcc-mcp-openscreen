@@ -26,6 +26,8 @@ Re-run the generator after changing the catalog.
 
 ## Run
 
+The standalone adapter requires Python 3.10 or later. OpenScreen runs as a separate executable.
+
 ```powershell
 python -m pip install -e .
 dcc-mcp-openscreen
