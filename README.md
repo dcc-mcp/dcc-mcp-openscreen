@@ -24,14 +24,83 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
-## Run
+## Install and enable
+
+The DCC-MCP CLI is the standard installation and activation path. Install the
+official `dccmcp` executable from the
+[DCC-MCP CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli). Older
+installations may provide `dcc-mcp-cli` as a compatibility alias; use the same
+arguments with whichever name is available. Review the installer before
+running it, then confirm the executable:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
 
 ```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`;
+macOS users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the CLI
+repository for release assets and platform details.
+
+Install the adapter with `install --dcc-type`. The `marketplace` commands only
+discover and install Skill packages; `dcc-mcp-openscreen` is a pip adapter in
+the catalog, not a marketplace package. The default `install` call is read-only
+and prints an auditable plan; add `--execute --json` to apply it:
+
+```sh
+dccmcp install --dcc-type openscreen
+dccmcp install --dcc-type openscreen --execute --json
+```
+
+Installing the package does not create a live instance: the standalone
+adapter's sidecar must start and self-register before tools or skills can be
+loaded. Start it with the CLI, then wait until it reports readiness. If an
+OpenScreen instance is already running and registered, you can skip the start
+step and go straight to the wait/load commands:
+
+```sh
+dccmcp start-instance --dcc-type openscreen --project <project-root> --wait-ready
+dccmcp wait-ready --dcc-type openscreen
+```
+
+Load the adapter's skill, then check that discovery exposes the typed
+OpenScreen tools:
+
+```sh
+dccmcp load-skill openscreen --dcc-type openscreen
+dccmcp list
+dccmcp search --query "openscreen recording" --dcc-type openscreen
+```
+
+`dccmcp list` discovers live instances and accepts only `--gateway <profile>`;
+it has no `--dcc-type` option. Use `dccmcp search --dcc-type openscreen` to
+filter the tool inventory by adapter type.
+
+### Host-side supplement
+
+For a Python-only environment that does not use the shared CLI, the wheel
+remains a supplement. It installs the standalone adapter but does not register
+it in the CLI catalog. Set `DCC_MCP_OPENSCREEN_PATH` when the OpenScreen
+executable is not on `PATH`:
+
+```sh
 python -m pip install -e .
 dcc-mcp-openscreen
 ```
 
-Tools: `openscreen__sources`, `openscreen__record`, and `openscreen__export`.
+## Typed capabilities
+
+Tools: `openscreen__sources`, `openscreen__record`, `openscreen__export`,
+`openscreen__info`, `openscreen__pack`, and `openscreen__captions`.
 
 ## License
 
