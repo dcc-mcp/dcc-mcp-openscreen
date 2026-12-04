@@ -1,0 +1,28 @@
+"""Keep the public install contract aligned with the CLI baseline."""
+
+from pathlib import Path
+
+
+def test_readme_documents_standard_cli_path():
+    repository = Path(__file__).resolve().parents[1]
+    readme = (repository / "README.md").read_text(encoding="utf-8")
+
+    for heading in ("## Install and enable", "### Host-side supplement", "## Typed capabilities"):
+        assert heading in readme
+    for command in (
+        "dccmcp --version",
+        "dccmcp marketplace install dcc-mcp-openscreen --reload",
+        "dccmcp load-skill openscreen --dcc-type openscreen",
+        "dccmcp list --dcc-type openscreen",
+    ):
+        assert command in readme
+    for token in ("openscreen__pack", "openscreen__captions"):
+        assert token in readme
+
+
+def test_core_baseline_is_current():
+    repository = Path(__file__).resolve().parents[1]
+    pyproject = (repository / "pyproject.toml").read_text(encoding="utf-8")
+
+    assert "dcc-mcp-core>=0.22.2,<1.0.0" in pyproject
+    assert 'requires-python = ">=3.7"' in pyproject
