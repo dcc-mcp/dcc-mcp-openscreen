@@ -24,14 +24,65 @@ This block is generated from the catalog entry in
 Re-run the generator after changing the catalog.
 <!-- dcc-mcp-coverage-pointer:end -->
 
-## Run
+## Install and enable
+
+The DCC-MCP CLI is the standard installation and activation path. Install the
+official `dccmcp` executable from the
+[DCC-MCP CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli). Older
+installations may provide `dcc-mcp-cli` as a compatibility alias; use the same
+arguments with whichever name is available. Review the installer before
+running it, then confirm the executable:
+
+```sh
+curl -fL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.sh -o install-cli.sh
+cat install-cli.sh
+sh ./install-cli.sh
+dccmcp --version
+```
 
 ```powershell
+Invoke-WebRequest https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-cli/main/scripts/install-cli.ps1 -OutFile .\install-cli.ps1
+Get-Content -Raw .\install-cli.ps1
+& .\install-cli.ps1
+dccmcp --version
+```
+
+Windows users can also use `winget install --id DccMcp.DccMcpCli --exact`;
+macOS users can use `brew tap dcc-mcp/tap && brew install dccmcp`. See the CLI
+repository for release assets and platform details.
+
+Install the adapter from the catalog, then load its skill into the running
+adapter:
+
+```sh
+dccmcp marketplace search --query dcc-mcp-openscreen
+dccmcp marketplace install dcc-mcp-openscreen --reload
+dccmcp load-skill openscreen --dcc-type openscreen
+```
+
+Check that discovery exposes the typed OpenScreen tools:
+
+```sh
+dccmcp list --dcc-type openscreen
+dccmcp search --query "openscreen recording" --dcc-type openscreen
+```
+
+### Host-side supplement
+
+For a Python-only environment that does not use the shared CLI, the wheel
+remains a supplement. It installs the standalone adapter but does not register
+it in the CLI catalog. Set `DCC_MCP_OPENSCREEN_PATH` when the OpenScreen
+executable is not on `PATH`:
+
+```sh
 python -m pip install -e .
 dcc-mcp-openscreen
 ```
 
-Tools: `openscreen__sources`, `openscreen__record`, and `openscreen__export`.
+## Typed capabilities
+
+Tools: `openscreen__sources`, `openscreen__record`, `openscreen__export`,
+`openscreen__info`, `openscreen__pack`, and `openscreen__captions`.
 
 ## License
 
