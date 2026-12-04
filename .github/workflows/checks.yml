@@ -10,7 +10,8 @@ jobs:
       fail-fast: false
       matrix:
         # Windows is required: most recording/cleanup tests are Windows-only.
-        os: [ubuntu-latest, windows-latest]
+        # Ubuntu 24.04 keeps the Python 3.9 toolchain available.
+        os: [ubuntu-24.04, windows-latest]
         python: ['3.9', '3.12']
     runs-on: ${{ matrix.os }}
     steps:
