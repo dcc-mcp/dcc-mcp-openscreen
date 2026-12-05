@@ -9,7 +9,7 @@ readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.7"
 authors = [{name = "Long Hao", email = "hal.long@outlook.com"}]
-dependencies = ["dcc-mcp-core>=0.20.14,<1.0.0"]
+dependencies = ["dcc-mcp-core>=0.22.2,<1.0.0"]
 [project.scripts]
 dcc-mcp-openscreen = "dcc_mcp_openscreen.server:main"
 [project.entry-points."dcc_mcp.adapters"]
