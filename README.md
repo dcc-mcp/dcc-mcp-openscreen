@@ -62,13 +62,32 @@ dccmcp install --dcc-type openscreen --execute --json
 ```
 
 Installing the package does not create a live instance: the standalone
-adapter's sidecar must start and self-register before tools or skills can be
-loaded. Start it with the CLI, then wait until it reports readiness. If an
-OpenScreen instance is already running and registered, you can skip the start
-step and go straight to the wait/load commands:
+adapter must be started and self-register with the CLI before tools or skills
+can be loaded. Start it with the `dcc-mcp-openscreen` console script installed
+with the package; it launches the sidecar and registers the instance for you:
 
 ```sh
-dccmcp start-instance --dcc-type openscreen --project <project-root> --wait-ready
+dcc-mcp-openscreen
+```
+
+Open a second terminal to run the readiness and skill-loading commands below.
+If an OpenScreen instance is already running and registered, skip the start
+step.
+
+Alternatively, CLI-managed startup is available when a validated launch plan
+exists (for example `<project-root>/.dcc-mcp/launch-plan.json`, or one passed
+with `--launch-plan`). This package does not ship a launch plan, so provide one
+before using this path. `--yes` explicitly authorizes the GUI launch; this CLI
+path does not prompt and otherwise stops with `authorization_required`:
+
+```sh
+dccmcp start-instance --dcc-type openscreen --project <project-root> --launch-plan <plan-file> --wait-ready --yes
+```
+
+Once an instance is running and registered, wait for readiness before loading
+its skill:
+
+```sh
 dccmcp wait-ready --dcc-type openscreen
 ```
 

@@ -12,7 +12,8 @@ def test_readme_documents_standard_cli_path():
     for command in (
         "dccmcp --version",
         "dccmcp install --dcc-type openscreen --execute --json",
-        "dccmcp start-instance --dcc-type openscreen --project <project-root> --wait-ready",
+        "dcc-mcp-openscreen\n",
+        "dccmcp start-instance --dcc-type openscreen --project <project-root> --launch-plan <plan-file> --wait-ready --yes",
         "dccmcp wait-ready --dcc-type openscreen",
         "dccmcp load-skill openscreen --dcc-type openscreen",
         "dccmcp list\n",
@@ -24,6 +25,9 @@ def test_readme_documents_standard_cli_path():
     assert "dccmcp list --dcc-type" not in readme
     # The pip adapter is installed via `install`, not the Skill-only marketplace.
     assert "dccmcp marketplace install dcc-mcp-openscreen" not in readme
+    # CLI-managed launch needs a validated plan and explicit authorization; the
+    # bare form stops at authorization_required/launch_plan_missing on 0.23.3.
+    assert "dccmcp start-instance --dcc-type openscreen --project <project-root> --wait-ready\n" not in readme
     for token in ("openscreen__pack", "openscreen__captions"):
         assert token in readme
 
