@@ -46,3 +46,30 @@ def test_core_baseline_is_current():
 
     assert "dcc-mcp-core>=0.22.2,<1.0.0" in pyproject
     assert 'requires-python = ">=3.7"' in pyproject
+
+
+def test_skill_manifest_is_packaged_and_points_to_tools():
+    """Core discovers a skill only from SKILL.md; tools.yaml alone is invisible."""
+    repository = Path(__file__).resolve().parents[1]
+    skill_dir = repository / "src" / "dcc_mcp_openscreen" / "skills" / "openscreen"
+    manifest = skill_dir / "SKILL.md"
+
+    assert manifest.is_file()
+    text = manifest.read_text(encoding="utf-8")
+    assert text.startswith("---\n")
+    assert "name: openscreen" in text
+    assert "tools: tools.yaml" in text
+    assert "dcc: openscreen" in text
+    # The referenced tool catalog ships alongside the manifest.
+    assert (skill_dir / "tools.yaml").is_file()
+
+
+def test_readme_documents_catalog_interim_route():
+    """The catalog-pinned wheel predates the Core 0.22.2 source baseline."""
+    repository = Path(__file__).resolve().parents[1]
+    readme = (repository / "README.md").read_text(encoding="utf-8")
+
+    # While the catalog pins wheel 0.1.1 (Core <0.21), a clean install only
+    # verifies inside a venv pinned to a Core version the wheel accepts.
+    assert "0.20.14" in readme
+    assert "ADAPTER_CORE_INCOMPATIBLE" in readme

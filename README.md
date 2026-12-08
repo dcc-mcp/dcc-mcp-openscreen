@@ -72,6 +72,27 @@ dccmcp install --dcc-type openscreen --python <python-interpreter> --execute --j
 for example the `python` of an active virtual environment. Use that same
 environment for the launch step below.
 
+**Catalog wheel compatibility.** This source tree requires `dcc-mcp-core>=0.22.2`,
+but the CLI catalog currently pins wheel `0.1.1`, whose metadata requires Core
+`>=0.20.14,<1.0.0`. Core's bound policy narrows that to a single minor line
+(`>=0.20.14,<0.21.0`), so installing into an environment with a newer Core
+(for example 0.22.5) fails at `verify` with `ADAPTER_CORE_INCOMPATIBLE`
+(exit 40) and rolls back. Until the catalog tracks a wheel built from this
+baseline, use a dedicated virtual environment pinned to a Core release the
+catalog wheel accepts:
+
+```sh
+python -m venv .venv-openscreen
+.venv-openscreen/bin/python -m pip install "dcc-mcp-core==0.20.14"
+dccmcp install --dcc-type openscreen --python .venv-openscreen/bin/python --execute --json
+```
+
+On Windows use `.venv-openscreen\Scripts\python.exe`. With that interpreter the
+`install-pip` and `verify` steps pass; the remaining live-instance check needs
+the OpenScreen host running and is reported as `LIVE_DCC_VERIFICATION_REQUIRED`.
+The `dcc-mcp-openscreen` console script and the `openscreen` skill (with its
+`SKILL.md` manifest) are installed into the same environment.
+
 Installing the package does not create a live instance: the standalone
 adapter must be started and self-register with the CLI before tools or skills
 can be loaded. The `dcc-mcp-openscreen` console script is installed into the
