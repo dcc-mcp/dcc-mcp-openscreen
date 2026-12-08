@@ -11,7 +11,8 @@ def test_readme_documents_standard_cli_path():
         assert heading in readme
     for command in (
         "dccmcp --version",
-        "dccmcp install --dcc-type openscreen --execute --json",
+        "dccmcp install --dcc-type openscreen --python <python-interpreter>",
+        "dccmcp install --dcc-type openscreen --python <python-interpreter> --execute --json",
         "dcc-mcp-openscreen\n",
         "dccmcp start-instance --dcc-type openscreen --project <project-root> --launch-plan <plan-file> --wait-ready --yes",
         "dccmcp wait-ready --dcc-type openscreen",
@@ -20,6 +21,13 @@ def test_readme_documents_standard_cli_path():
         "dccmcp search --query \"openscreen recording\" --dcc-type openscreen",
     ):
         assert command in readme
+
+    # A pip install needs an explicit interpreter; the bare --execute form
+    # fails at install-pip with INSTALL_STEP_FAILED (exit 30) on CLI 0.23.3.
+    assert "DCC_MCP_INSTALL_PYTHON" in readme
+    assert "dccmcp install --dcc-type openscreen --execute --json" not in readme
+    # The console script lives in the chosen environment's Scripts/bin dir.
+    assert "Scripts" in readme and "bin" in readme
 
     # `list` discovers instances and has no --dcc-type option (exit 2 on 0.23.3).
     assert "dccmcp list --dcc-type" not in readme

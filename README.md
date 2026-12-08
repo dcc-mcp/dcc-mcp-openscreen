@@ -54,17 +54,31 @@ repository for release assets and platform details.
 Install the adapter with `install --dcc-type`. The `marketplace` commands only
 discover and install Skill packages; `dcc-mcp-openscreen` is a pip adapter in
 the catalog, not a marketplace package. The default `install` call is read-only
-and prints an auditable plan; add `--execute --json` to apply it:
+and prints an auditable plan; add `--execute --json` to apply it.
+
+A pip-based install needs an explicit Python interpreter. Pass `--python` with
+the absolute path to a real Python 3.7+ executable, or set
+`DCC_MCP_INSTALL_PYTHON` to the same path. The CLI never picks up a generic
+`python` from `PATH` implicitly; without one the `install-pip` step fails with
+`INSTALL_STEP_FAILED` (exit 30) before pip is started. The plan stays read-only
+until you add `--execute`:
 
 ```sh
-dccmcp install --dcc-type openscreen
-dccmcp install --dcc-type openscreen --execute --json
+dccmcp install --dcc-type openscreen --python <python-interpreter>
+dccmcp install --dcc-type openscreen --python <python-interpreter> --execute --json
 ```
+
+`<python-interpreter>` is the interpreter the package will be installed into,
+for example the `python` of an active virtual environment. Use that same
+environment for the launch step below.
 
 Installing the package does not create a live instance: the standalone
 adapter must be started and self-register with the CLI before tools or skills
-can be loaded. Start it with the `dcc-mcp-openscreen` console script installed
-with the package; it launches the sidecar and registers the instance for you:
+can be loaded. The `dcc-mcp-openscreen` console script is installed into the
+`Scripts` directory (Windows) or `bin` directory (macOS/Linux) of the chosen
+interpreter's environment. Activate that environment, or add its `Scripts`/`bin`
+directory to `PATH`, then start the script; it launches the sidecar and
+registers the instance for you:
 
 ```sh
 dcc-mcp-openscreen
