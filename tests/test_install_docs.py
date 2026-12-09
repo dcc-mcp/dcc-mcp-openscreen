@@ -73,3 +73,28 @@ def test_readme_documents_catalog_interim_route():
     # verifies inside a venv pinned to a Core version the wheel accepts.
     assert "0.20.14" in readme
     assert "ADAPTER_CORE_INCOMPATIBLE" in readme
+
+
+def test_readme_does_not_claim_catalog_wheel_ships_skill_manifest():
+    """The released wheels lack SKILL.md, so a catalog install cannot load the skill."""
+    repository = Path(__file__).resolve().parents[1]
+    readme = (repository / "README.md").read_text(encoding="utf-8")
+
+    # The old, now-false claim tied the skill manifest to the catalog install.
+    assert "are installed into the same environment" not in readme
+    assert "The catalog wheel has no Skill manifest" in readme
+    assert "cannot find the skill" in readme
+    # A working route that ships the manifest must be documented instead.
+    assert "### Install from a source checkout (ships the Skill manifest)" in readme
+    assert "pip install -e ." in readme
+
+
+def test_skill_manifest_sets_executable_path_before_adapter_start():
+    """The running sidecar reads its own environment at tool execution time."""
+    repository = Path(__file__).resolve().parents[1]
+    skill = (repository / "src" / "dcc_mcp_openscreen" / "skills" / "openscreen" / "SKILL.md").read_text(encoding="utf-8")
+
+    assert "DCC_MCP_OPENSCREEN_PATH" in skill
+    assert "before" in skill
+    # Setting the variable in a separate shell after startup is ineffective.
+    assert "before" in skill and "starting the adapter" in skill

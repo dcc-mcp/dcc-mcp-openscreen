@@ -34,5 +34,8 @@ UI actions remain owned by `dcc-cua` / `ui-control`.
 3. Use `openscreen__info` to inspect a project before export or packing.
 4. Use `openscreen__export`, `openscreen__captions` or `openscreen__pack` to produce deliverables.
 
-Define `DCC_MCP_OPENSCREEN_PATH` to the OpenScreen CLI executable before any
-tool call. All tools require a headless-capable CLI build that emits JSON events.
+If the OpenScreen executable is outside `PATH`, define `DCC_MCP_OPENSCREEN_PATH`
+in the adapter's own environment **before** starting the adapter process, not
+in a separate shell afterwards: the running sidecar reads its environment at
+tool execution time. All tools require a headless-capable CLI build that emits
+JSON events.

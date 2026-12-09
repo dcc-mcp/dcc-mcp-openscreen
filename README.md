@@ -90,8 +90,14 @@ dccmcp install --dcc-type openscreen --python .venv-openscreen/bin/python --exec
 On Windows use `.venv-openscreen\Scripts\python.exe`. With that interpreter the
 `install-pip` and `verify` steps pass; the remaining live-instance check needs
 the OpenScreen host running and is reported as `LIVE_DCC_VERIFICATION_REQUIRED`.
-The `dcc-mcp-openscreen` console script and the `openscreen` skill (with its
-`SKILL.md` manifest) are installed into the same environment.
+
+**The catalog wheel has no Skill manifest.** The pinned `0.1.1` wheel (and the
+`0.1.2` release on PyPI) contains `tools.yaml` and scripts but no `SKILL.md`.
+Core discovers a skill only from its `SKILL.md`, so after a catalog install
+`dccmcp load-skill openscreen` cannot find the skill. This source tree does
+include the manifest. Until a wheel built from this source is published and the
+catalog pin is updated, install from a source checkout (see below) to load the
+skill; the catalog install alone is not enough for `load-skill`.
 
 Installing the package does not create a live instance: the standalone
 adapter must be started and self-register with the CLI before tools or skills
@@ -139,12 +145,41 @@ dccmcp search --query "openscreen recording" --dcc-type openscreen
 it has no `--dcc-type` option. Use `dccmcp search --dcc-type openscreen` to
 filter the tool inventory by adapter type.
 
+### Install from a source checkout (ships the Skill manifest)
+
+Until the catalog pins a wheel built with `SKILL.md`, use a source checkout to
+get the manifest that Core needs to discover the skill. This route works from a
+clean environment and keeps the standard CLI commands above (`wait-ready`,
+`load-skill`, `list`, `search`) unchanged. The checkout must contain
+`src/dcc_mcp_openscreen/skills/openscreen/SKILL.md`:
+
+```sh
+git clone https://github.com/dcc-mcp/dcc-mcp-openscreen.git
+cd dcc-mcp-openscreen
+python -m venv .venv-openscreen
+.venv-openscreen/bin/python -m pip install -e .
+```
+
+On Windows use `.venv-openscreen\Scripts\python.exe`. An editable install keeps
+the Skill manifest on disk where the adapter scans it. Confirm the adapter
+registers the instance (the console script lives in the environment's `bin` or
+`Scripts` directory, or use the activated environment):
+
+```sh
+.venv-openscreen/bin/dcc-mcp-openscreen
+```
+
+The adapter reads `DCC_MCP_OPENSCREEN_PATH` only when a tool runs, but it reads
+it from its own process environment. If the OpenScreen executable is outside
+`PATH`, set that variable in the adapter's environment **before** starting it;
+setting it in a second terminal afterwards has no effect on the running sidecar.
+
 ### Host-side supplement
 
-For a Python-only environment that does not use the shared CLI, the wheel
-remains a supplement. It installs the standalone adapter but does not register
-it in the CLI catalog. Set `DCC_MCP_OPENSCREEN_PATH` when the OpenScreen
-executable is not on `PATH`:
+The published wheel remains a supplement for a Python-only environment that
+does not use the shared CLI. It installs the standalone adapter but does not
+register it in the CLI catalog, and the released wheels do not contain the
+Skill manifest:
 
 ```sh
 python -m pip install -e .
