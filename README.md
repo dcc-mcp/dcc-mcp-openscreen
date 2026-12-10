@@ -193,4 +193,4 @@ Tools: `openscreen__sources`, `openscreen__record`, `openscreen__export`,
 
 ## License
 
-MIT
+MIT — see [LICENSE](LICENSE), [NOTICE](NOTICE), and [TRADEMARKS.md](TRADEMARKS.md)
