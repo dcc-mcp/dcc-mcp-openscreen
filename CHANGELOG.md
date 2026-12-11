@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.2...v0.1.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* package skill manifest and document catalog compatibility ([b04a969](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/b04a96953a72b16e8d1b25dc1f4936d29ab0b0ff))
+* require dcc-mcp-core 0.22.2 for the shared registry ([#13](https://github.com/dcc-mcp/dcc-mcp-openscreen/issues/13)) ([4cc35ab](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/4cc35ab2cc3fc28be864d7c993cb4968f2f77155))
+
+
+### Documentation
+
+* correct CLI install and enable commands in README ([68af0ec](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/68af0ecf5f16d731affad8acce56d17c87269860))
+* document standalone launch and CLI authorization ([5311fdd](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/5311fddca35f534e7e4e4805b0f06276382879f2))
+* refresh the generated DCC-MCP host matrix pointer ([9f418f9](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/9f418f95670132fafa1d928ae42d8359b2c5a91f))
+* refresh the generated DCC-MCP host matrix pointer ([92cd4a7](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/92cd4a70fe8592a5dddbd40e41bf0164d71d732b))
+* refresh the generated DCC-MCP host matrix pointer ([#10](https://github.com/dcc-mcp/dcc-mcp-openscreen/issues/10)) ([7897b8a](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/7897b8a305e9de759dd1dfb8777fee86a7cb3282))
+* require explicit Python for pip install ([53665cd](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/53665cd210b4bce6fc69c71b88401f1b9d5340c7))
+* standardize CLI setup and raise Core baseline ([c26b83f](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/c26b83fc30657f9f4aa40971a11d6552238b5ca1))
+* standardize CLI setup and raise Core baseline ([b099ef4](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/b099ef464e91b9515e7a0119205cefd763278b03))
+* stop claiming catalog install ships the skill manifest ([24c0a7c](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/24c0a7cc524067441cbb55e3ebd98c24a70a62b8))
+
 ## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.1...v0.1.2) (2026-10-10)
 
 
