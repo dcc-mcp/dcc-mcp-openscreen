@@ -1,4 +1,11 @@
-# dcc-mcp-openscreen
+# DCC Buddy for OpenScreen
+
+<picture>
+  <source media="(max-width: 540px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/icon-dark.svg" width="32" height="32">
+  <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/icon-light.svg" width="32" height="32">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/lockup-dark.svg">
+  <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/lockup-light.svg" alt="DCC Buddy for OpenScreen" width="600">
+</picture>
 
 Standalone DCC-MCP adapter for [OpenScreen](https://github.com/getopenscreen/openscreen).
 
@@ -26,9 +33,17 @@ Re-run the generator after changing the catalog.
 
 ## Install and enable
 
-The DCC-MCP CLI is the standard installation and activation path. Install the
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/icon-dark.svg">
+    <img src="https://raw.githubusercontent.com/dcc-mcp/artwork/93d5f7b55ddb6877c1e3857d3e64252e6b17d667/studio/adapters/openscreen/icon-light.svg" width="32" height="32" alt="" align="middle">
+  </picture>
+  The standalone service calls the OpenScreen executable. Install the host CLI separately and make it available to the service.
+</p>
+
+The DCC Buddy CLI is the standard installation and activation path. Install the
 official `dccmcp` executable from the
-[DCC-MCP CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli). Older
+[DCC Buddy CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli). Older
 installations may provide `dcc-mcp-cli` as a compatibility alias; use the same
 arguments with whichever name is available. Review the installer before
 running it, then confirm the executable:
