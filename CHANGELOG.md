@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.1.4](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.3...v0.1.4) (2026-12-12)
+
+
+### Features
+
+* refresh DCC Buddy branding for OpenScreen ([ed465be](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/ed465beb7bdd4c3f89047dbc3d8fc5d714b03753))
+* refresh DCC Buddy branding for OpenScreen ([d686473](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/d68647390974bdd8c5586347baaf2f74ac2ed0e1))
+
+
+### Documentation
+
+* pin published package images to the artwork revision ([78cd8c8](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/78cd8c864d3fdcc649dda5376ad3cc78fd2d93b3))
+* regenerate the DCC Buddy host matrix pointer ([872bc30](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/872bc3097e186d91373ac0b5ef98ab9042e86823))
+* regenerate the DCC Buddy host matrix pointer ([ccf352b](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/ccf352b03ca3f4aa14d4216a7293c36d429193bd))
+
 ## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.2...v0.1.3) (2026-12-10)
 
 
