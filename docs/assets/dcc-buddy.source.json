@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "source": "dcc-mcp/artwork",
+  "revision": "93d5f7b55ddb6877c1e3857d3e64252e6b17d667",
+  "parent": "0.2.0-rc.1",
+  "host": "openscreen",
+  "product": "DCC Buddy for OpenScreen",
+  "manifest": "studio/adapters/manifest.json",
+  "manifestSha256": "29e3a18cd433cdf2c53e8a2fc39cbd134d61b2cbda1989c59490e35a804f4e74",
+  "status": "candidate",
+  "signoff": "pending",
+  "usage": {
+    "readmes": [
+      "README.md"
+    ],
+    "installation": "README.md",
+    "wheel": "dcc_mcp_openscreen/artwork",
+    "colors": "unchanged",
+    "minimumWidth": {
+      "lockup": 480,
+      "icon": 16
+    }
+  },
+  "files": [
+    {
+      "source": "studio/adapters/openscreen/lockup-light.svg",
+      "path": "docs/assets/dcc-buddy-openscreen.svg",
+      "sha256": "49cc6f910971b426405df107142b26ff1162ae24d7a19358eacbb0dbbfa85473"
+    },
+    {
+      "source": "studio/adapters/openscreen/lockup-dark.svg",
+      "path": "docs/assets/dcc-buddy-openscreen-dark.svg",
+      "sha256": "512ef75b6b8a733b2c1b40544f747a7432ef99c1726543b152c45c6faf1639df"
+    },
+    {
+      "source": "studio/adapters/openscreen/icon-light.svg",
+      "path": "docs/assets/dcc-buddy-openscreen-icon.svg",
+      "sha256": "bc43695d9e485ee6a6d52379da1f3f7c0d04fd38ab7f53c7624f67bc64bd6fd9"
+    },
+    {
+      "source": "studio/adapters/openscreen/icon-dark.svg",
+      "path": "docs/assets/dcc-buddy-openscreen-icon-dark.svg",
+      "sha256": "8ddc9ded0862fba1edf7336bcc985ec0698b99fb375c7f883cf5fd1659251cb6"
+    }
+  ]
+}
