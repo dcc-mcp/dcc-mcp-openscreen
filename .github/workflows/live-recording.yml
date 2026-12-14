@@ -1,0 +1,62 @@
+name: Live recording
+
+# Live Windows host evidence for the OpenScreen adapter. The source-level
+# checks only run the adapter against a Python stub; this job installs a pinned
+# official OpenScreen build and exercises the real bounded record -> info ->
+# export path on a Windows runner. No licence or interactive UI is involved.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: openscreen-live-recording-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live-recording:
+    name: Bounded screen recording (windows-latest)
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      # Pin the host build so this evidence is reproducible, not a moving target.
+      OPENSCREEN_VERSION: "2.5.0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e .
+      - run: python -m pip install pytest ruff
+
+      - name: Install pinned OpenScreen host build
+        shell: pwsh
+        run: |
+          winget install --id OpenScreen.OpenScreen --version $env:OPENSCREEN_VERSION --exact --accept-source-agreements --accept-package-agreements --silent --disable-interactivity
+          if ($LASTEXITCODE -ne 0) { throw "winget install failed with exit code $LASTEXITCODE" }
+          $exe = Join-Path $env:LOCALAPPDATA 'Programs\Openscreen\Openscreen.exe'
+          if (-not (Test-Path $exe)) { throw "OpenScreen executable not found at $exe" }
+          "DCC_MCP_OPENSCREEN_PATH=$exe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Run live recording acceptance
+        shell: pwsh
+        env:
+          DCC_MCP_OPENSCREEN_LIVE_TEST: "1"
+        run: python -m pytest -q tests/test_live_recording.py
+
+      - name: Upload recording artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: openscreen-live-recording
+          path: |
+            *.openscreen
+            *.mp4
+          if-no-files-found: ignore
