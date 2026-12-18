@@ -45,7 +45,7 @@ def test_core_baseline_is_current():
     pyproject = (repository / "pyproject.toml").read_text(encoding="utf-8")
 
     assert "dcc-mcp-core>=0.22.2,<1.0.0" in pyproject
-    assert 'requires-python = ">=3.7"' in pyproject
+    assert 'requires-python = ">=3.10"' in pyproject
 
 
 def test_skill_manifest_is_packaged_and_points_to_tools():

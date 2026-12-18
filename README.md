@@ -41,6 +41,8 @@ Re-run the generator after changing the catalog.
   The standalone service calls the OpenScreen executable. Install the host CLI separately and make it available to the service.
 </p>
 
+The standalone adapter requires Python 3.10 or later. OpenScreen runs as a separate executable.
+
 The DCC Buddy CLI is the standard installation and activation path. Install the
 official `dccmcp` executable from the
 [DCC Buddy CLI distribution](https://github.com/dcc-mcp/dcc-mcp-cli). Older
@@ -72,7 +74,7 @@ the catalog, not a marketplace package. The default `install` call is read-only
 and prints an auditable plan; add `--execute --json` to apply it.
 
 A pip-based install needs an explicit Python interpreter. Pass `--python` with
-the absolute path to a real Python 3.7+ executable, or set
+the absolute path to a real Python 3.10+ executable, or set
 `DCC_MCP_INSTALL_PYTHON` to the same path. The CLI never picks up a generic
 `python` from `PATH` implicitly; without one the `install-pip` step fails with
 `INSTALL_STEP_FAILED` (exit 30) before pip is started. The plan stays read-only
