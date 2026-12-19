@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.0](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.4...v0.2.0) (2026-12-19)
+
+
+### ⚠ BREAKING CHANGES
+
+* Python 3.7 through 3.9 can no longer install new versions of the standalone adapter.
+
+### Bug Fixes
+
+* require Python 3.10 for the OpenScreen adapter ([4da25ee](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/4da25ee3192e71334a50c7b6130b7e6b864c3a65))
+
+
+### Documentation
+
+* clarify DCC-MCP brand and optional commercial credit ([6f2e1aa](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/6f2e1aaf7aea24160b8e660878d89e9ddac7cf0b))
+* clarify DCC-MCP brand and optional commercial credit ([a7ba70a](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/a7ba70a47c96c95e5dcb864499e912e6d7b1fe80))
+
 ## [0.1.4](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.3...v0.1.4) (2026-12-13)
 
 
