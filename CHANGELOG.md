@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.2.1](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.2.0...v0.2.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **ci:** pin current VX toolchain workflow ([6fc23fb](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/6fc23fbbb609819ed5e24dc090e1a48f2a33eb42))
+* **ci:** use current VX toolchain workflow ([262e89c](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/262e89ccf4e62e2f4b45b80b43aee4c42c02cdcd))
+
+
+### Documentation
+
+* refresh the generated DCC Buddy host matrix pointer ([#20](https://github.com/dcc-mcp/dcc-mcp-openscreen/issues/20)) ([d021161](https://github.com/dcc-mcp/dcc-mcp-openscreen/commit/d0211614633a509c4a9b71799f80361bb3410d31))
+
 ## [0.2.0](https://github.com/dcc-mcp/dcc-mcp-openscreen/compare/v0.1.4...v0.2.0) (2026-12-19)
 
 
